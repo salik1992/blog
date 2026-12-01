@@ -1,7 +1,6 @@
 ---
 title: 'Moving Away From Plex'
 date: '2026-12-01T11:35:24+01:00'
-draft: true
 tags: [developing with grok, homelab]
 categories: []
 ---
