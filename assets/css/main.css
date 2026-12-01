@@ -557,6 +557,35 @@ mark {
 	background: var(--yellow);
 }
 
+/* Phrase colors. The fg shortcode emits these classes. */
+.fg-red { --fg-phrase: var(--red); }
+.fg-orange { --fg-phrase: var(--orange); }
+.fg-yellow { --fg-phrase: var(--yellow); }
+.fg-green { --fg-phrase: var(--green); }
+.fg-teal { --fg-phrase: var(--teal); }
+.fg-cyan { --fg-phrase: var(--cyan); }
+.fg-blue { --fg-phrase: var(--blue); }
+.fg-magenta { --fg-phrase: var(--magenta); }
+.fg-purple { --fg-phrase: var(--purple); }
+.fg-bright-red { --fg-phrase: var(--bright-red); }
+.fg-bright-green { --fg-phrase: var(--bright-green); }
+.fg-bright-yellow { --fg-phrase: var(--bright-yellow); }
+.fg-bright-blue { --fg-phrase: var(--bright-blue); }
+.fg-bright-magenta { --fg-phrase: var(--bright-magenta); }
+.fg-bright-cyan { --fg-phrase: var(--bright-cyan); }
+.fg-fg { --fg-phrase: var(--fg); }
+.fg-fg-bright { --fg-phrase: var(--fg-bright); }
+.fg-fg-dark { --fg-phrase: var(--fg-dark); }
+.fg-comment { --fg-phrase: var(--comment); }
+
+[class^="fg-"] {
+	color: var(--fg-phrase);
+}
+
+[class^="fg-"] :is(strong, em, a, a:visited, a:hover) {
+	color: inherit;
+}
+
 kbd {
 	padding: 0 0.4ch;
 	color: var(--fg-bright);

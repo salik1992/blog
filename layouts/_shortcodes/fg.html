@@ -1,0 +1,11 @@
+{{- $allowed := slice
+	"red" "orange" "yellow" "green" "teal" "cyan" "blue" "magenta" "purple"
+	"bright-red" "bright-green" "bright-yellow" "bright-blue" "bright-magenta" "bright-cyan"
+	"fg" "fg-bright" "fg-dark" "comment"
+-}}
+{{- $name := .Get 0 -}}
+{{- if in $allowed $name -}}
+<span class="fg-{{ $name }}">{{ .Inner | strings.TrimSpace | .Page.RenderString (dict "display" "inline") }}</span>
+{{- else -}}
+{{- errorf "fg: %q is not a theme color" $name -}}
+{{- end -}}
