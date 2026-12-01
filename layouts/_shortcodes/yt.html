@@ -1,0 +1,34 @@
+{{- $raw := or (.Get "id") (.Get 0) "" | strings.TrimSpace -}}
+{{- $title := or (.Get "title") (.Get 1) | default "YouTube video" -}}
+{{- $id := "" -}}
+{{- if findRE `^[A-Za-z0-9_-]{11}$` $raw -}}
+	{{- $id = $raw -}}
+{{- else if or (in $raw "youtube.com") (in $raw "youtube-nocookie.com") (in $raw "youtu.be") -}}
+	{{- $text := $raw -}}
+	{{- if not (in $raw "://") -}}
+		{{- $text = printf "https://%s" $raw -}}
+	{{- end -}}
+	{{- $u := urls.Parse $text -}}
+	{{- $host := $u.Hostname | strings.TrimPrefix "www." | strings.TrimPrefix "m." | strings.TrimPrefix "music." -}}
+	{{- if eq $host "youtu.be" -}}
+		{{- $id = strings.TrimPrefix "/" $u.Path -}}
+	{{- else if or (eq $host "youtube.com") (eq $host "youtube-nocookie.com") -}}
+		{{- $id = $u.Query.Get "v" -}}
+		{{- if not $id -}}
+			{{- $parts := split (strings.TrimPrefix "/" $u.Path) "/" -}}
+			{{- if and (ge (len $parts) 2) (in (slice "embed" "shorts" "live" "v") (index $parts 0)) -}}
+				{{- $id = index $parts 1 -}}
+			{{- end -}}
+		{{- end -}}
+	{{- end -}}
+	{{- if not (findRE `^[A-Za-z0-9_-]{11}$` $id) -}}
+		{{- $id = "" -}}
+	{{- end -}}
+{{- end -}}
+{{- if $id -}}
+<div class="yt">
+	<iframe src="https://www.youtube.com/embed/{{ $id }}" title="{{ $title }}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+</div>
+{{- else -}}
+{{- errorf "yt: %q is not a YouTube video id or URL" $raw -}}
+{{- end -}}
